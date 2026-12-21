@@ -1,0 +1,4 @@
+# Skills are instructions executed by every contributor's AI agent.
+# A malicious change here is a prompt injection that ships to everyone, so every change
+# needs a review by an AOSSIE admin.
+*  @AOSSIE-Org/admins @Zahnentferner

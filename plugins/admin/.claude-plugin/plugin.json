@@ -1,0 +1,8 @@
+{
+  "name": "admin",
+  "version": "1.0.0",
+  "description": "Administering the AOSSIE-Org GitHub organization: gh recipes, new repos, seeding issues, archiving",
+  "author": { "name": "AOSSIE" },
+  "homepage": "https://github.com/AOSSIE-Org/.skills",
+  "license": "GPL-3.0"
+}

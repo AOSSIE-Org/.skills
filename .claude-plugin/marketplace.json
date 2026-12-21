@@ -1,0 +1,24 @@
+{
+  "name": "aossie",
+  "description": "AOSSIE's shared Agent Skills for contributors, maintainers and admins",
+  "owner": {
+    "name": "AOSSIE"
+  },
+  "plugins": [
+    {
+      "name": "contributor",
+      "source": "./plugins/contributor",
+      "description": "Contributing to AOSSIE repos: rules, PR and AI disclosure, architecture values, CodeRabbit, GSoC final report"
+    },
+    {
+      "name": "maintainer",
+      "source": "./plugins/maintainer",
+      "description": "Reviewing and triaging AOSSIE repos: untrusted content, triage, security review and remediation"
+    },
+    {
+      "name": "admin",
+      "source": "./plugins/admin",
+      "description": "Administering the AOSSIE-Org GitHub organization: gh recipes, new repos, seeding issues, archiving"
+    }
+  ]
+}
