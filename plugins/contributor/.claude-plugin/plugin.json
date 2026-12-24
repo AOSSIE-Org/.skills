@@ -1,7 +1,7 @@
 {
   "name": "contributor",
-  "version": "1.0.0",
-  "description": "Contributing to AOSSIE repos: rules, PR and AI disclosure, architecture values, CodeRabbit, GSoC final report",
+  "version": "2.0.0",
+  "description": "Building and contributing to AOSSIE projects: rules, architecture, project requirements, completeness checks, peer audits, security review and remediation, CodeRabbit, launches, GSoC final report",
   "author": { "name": "AOSSIE" },
   "homepage": "https://github.com/AOSSIE-Org/.skills",
   "license": "GPL-3.0"

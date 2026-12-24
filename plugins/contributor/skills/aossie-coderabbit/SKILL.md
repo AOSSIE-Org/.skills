@@ -6,7 +6,7 @@ description: Work through CodeRabbit review comments on an AOSSIE pull request, 
 # Addressing CodeRabbit comments
 
 AOSSIE expects every CodeRabbit comment to be addressed or answered before a human reviews the PR
-(https://github.com/AOSSIE-Org/Info/blob/main/Rules/AI.md).
+(https://github.com/AOSSIE-Org/Info/blob/main/CONTRIBUTING.md#pull-requests).
 
 1. List the unresolved review threads:
    ```bash

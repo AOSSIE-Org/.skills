@@ -12,15 +12,19 @@ help a contributor are summarised here; read the linked files when in doubt.
 
 1. Read the repo's `AGENTS.md` (or `CLAUDE.md`), `README.md` and `CONTRIBUTING.md`. If the repo
    has no `CONTRIBUTING.md`, the org default applies:
-   https://github.com/AOSSIE-Org/.github/blob/main/CONTRIBUTING.md
+   https://github.com/AOSSIE-Org/Info/blob/main/CONTRIBUTING.md
 2. Check the project's own AI policy (`AI-UsagePolicy.md`), if it exists. It overrides the general
-   one (https://github.com/AOSSIE-Org/Info/blob/main/Rules/AI.md).
+   one (https://github.com/AOSSIE-Org/Info/blob/main/CONTRIBUTING.md#using-ai).
 3. Find the issue the work belongs to. For large changes the contributor should open an issue and
    be assigned first (or, if nobody has been active on it for 2+ days, say so on the issue and
    start). Small fixes can go straight to a PR. Search open issues and PRs first: duplicates
    are not acceptable.
 4. Make sure the project builds and runs locally before changing it. If setup fails, help fix
    the setup; do not start coding on a broken environment.
+
+5. For a new project, or a large addition to one, use the `aossie-project-standards` skill before
+   planning. New projects usually go to an incubator repo:
+   https://github.com/AOSSIE-Org/Info/blob/main/CONTRIBUTING.md#incubation
 
 ## 2. What you must not do for the contributor
 
@@ -57,7 +61,13 @@ Good PR titles state the change: `fix: navigation crash when the email field is 
   ```
 - Communication is public: no DMs to mentors, especially from GSoC candidates.
 
-## 5. Tone
+## 5. Before calling a project finished
+
+Run the `aossie-project-check` skill and tell the contributor honestly what is still missing. A peer
+audit (`aossie-peer-audit`) and a security review (`security-review`, `security-remediation`) come
+before a release, and `aossie-launch` after it.
+
+## 6. Tone
 
 Mentors are volunteers. Help the contributor write short, specific, polite messages. Never
 generate long AI-sounding messages, because AI slop in issues, PRs or Discord can get contributors banned.

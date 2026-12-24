@@ -8,17 +8,17 @@
     {
       "name": "contributor",
       "source": "./plugins/contributor",
-      "description": "Contributing to AOSSIE repos: rules, PR and AI disclosure, architecture values, CodeRabbit, GSoC final report"
+      "description": "Building and contributing to AOSSIE projects: rules, architecture, project requirements, completeness checks, peer audits, security review and remediation, CodeRabbit, launches, GSoC final report"
     },
     {
       "name": "maintainer",
       "source": "./plugins/maintainer",
-      "description": "Reviewing and triaging AOSSIE repos: untrusted content, triage, security review and remediation"
+      "description": "Reviewing AOSSIE projects: untrusted content, triage, GSoC midterm and final evaluations"
     },
     {
       "name": "admin",
       "source": "./plugins/admin",
-      "description": "Administering the AOSSIE-Org GitHub organization: gh recipes, new repos, seeding issues, archiving"
+      "description": "Administering the AOSSIE-Org GitHub organization: gh recipes, new repos and graduations, archiving"
     }
   ]
 }

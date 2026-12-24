@@ -61,9 +61,11 @@ Mirrors the structure of well-received past AOSSIE reports. ✍️ = written by 
 
 ## Demo
 - **Video Demo:** <link; ask the contributor. AOSSIE reports commonly include one>
+- **GSoC Work Video:** <link: what you did during GSoC>
 - **Live Deployment:** <link, if deployed>
 
 ## Current State of the Project
+- **Project status:** <link to ProjectStatus.md, with the number of requirements met per stage>
 - **Working features:** <factual>
 - **Current limitations:** <factual; ask the contributor>
 
@@ -88,6 +90,12 @@ Mirrors the structure of well-received past AOSSIE reports. ✍️ = written by 
 
 ## AOSSIE-specific checks before handing over
 - Repos outside `AOSSIE-Org` included (via `--repo`) if the project touched them.
-- Demo video and/or deployment link present (or explicitly marked as not applicable).
+- The evidence that AOSSIE asks for at the final evaluation is linked (rules:
+  https://github.com/AOSSIE-Org/Info/blob/main/Programs/GoogleSummerOfCode/GSoC-CodingPeriodRules.md#evaluations):
+  - an up-to-date `ProjectStatus.md` for each project, checked with `aossie-project-check`;
+  - a demo video for the project's users, and a video explaining what was done during GSoC;
+  - the deployment or download link, if the project has one.
+  If something is missing, tell the contributor; do not leave it out silently.
+- Remind the contributor to fill in the project completion form and the internal feedback form.
 - Project title matches the GSoC dashboard.
 - PR one-liners are factual, not promotional.

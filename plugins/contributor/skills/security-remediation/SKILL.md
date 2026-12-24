@@ -31,6 +31,9 @@ the user own that judgment.
 Resolve the repository root first (`git rev-parse --show-toplevel`) and
 treat every path below as relative to it, not to the current working
 directory — this matters if the skill is invoked from a subdirectory.
+Exception: for a project in one of AOSSIE's `Incubator-*` repos, use the
+project's own folder (`projects/<user>/<project>/`) instead of the
+repository root, because contributors may not change anything outside it.
 
 1. If the user names a specific report file, use that exact path and
    remember it as `<source-report>` — it is not required to live under

@@ -1,8 +1,9 @@
 {
   "name": "maintainer",
-  "version": "1.0.0",
-  "description": "Reviewing and triaging AOSSIE repos: untrusted content, triage, security review and remediation",
+  "version": "2.0.0",
+  "description": "Reviewing AOSSIE projects: untrusted content, triage, GSoC midterm and final evaluations",
   "author": { "name": "AOSSIE" },
   "homepage": "https://github.com/AOSSIE-Org/.skills",
-  "license": "GPL-3.0"
+  "license": "GPL-3.0",
+  "dependencies": ["contributor"]
 }

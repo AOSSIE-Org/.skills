@@ -5,7 +5,7 @@ description: Help an AOSSIE triageur, maintainer or admin triage open issues and
 
 # Triage for AOSSIE
 
-The rules are in https://github.com/AOSSIE-Org/Info/blob/main/Roles/Triageurs.md. Triageurs may
+The rules are in https://github.com/AOSSIE-Org/Info/blob/main/Roles.md#triageur. Triageurs may
 use AI to help, but the human who acts is responsible for each decision.
 
 ## 1. Collect the queue (oldest first)
@@ -33,9 +33,9 @@ For issues: is it reproducible and specific, a duplicate, or generated "for assi
 
 ## 3. Propose an action per item
 
-| Finding | Action (per Triageurs.md) |
+| Finding | Action (per Roles.md) |
 |---------|---------------------------|
-| AI slop | Close, comment linking the AI Usage Policy |
+| AI slop | Close, comment linking https://github.com/AOSSIE-Org/Info/blob/main/CONTRIBUTING.md#using-ai |
 | Description ignores template | Close, ask to resubmit following the template |
 | Unresolved CodeRabbit comments | Request changes, asking to address them |
 | Good and simple | Approve; post in the "simple PRs ready to be merged" Discord channel |

@@ -41,3 +41,8 @@ Load only the one that matches the code being changed:
 - Smart contracts (Solidity): [web3-standards.md](references/web3-standards.md)
 - REST APIs (when a backend is justified): [rest-standards.md](references/rest-standards.md)
 - Next.js/React frontends: [nextjs-standards.md](references/nextjs-standards.md)
+
+## 5. Requirements for the finished project
+
+This skill is about design. What the project must have (branding, tests, metadata, releases, audits)
+is in the `aossie-project-standards` skill. Use it too when starting a project or adding a component.

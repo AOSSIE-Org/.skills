@@ -55,6 +55,8 @@ Use the org's template if there is one (e.g. `references/aossie.md`), otherwise 
 
 Leave the personal sections (summary of achievements, experience, and, in templates that have them, challenges and learnings) as clearly marked placeholders containing the guiding questions, unless the contributor has already given you their own text, in which case insert it as written (light proofreading only).
 
+If the project has a `ProjectStatus.md`, update it with the `aossie-project-check` skill first and take the "Current state" from it: what is met is working, what is not met is a limitation or future work.
+
 Also fill the "Current state" and "Future work" sections only from facts: open PRs, open issues, unchecked items from the proposal if the contributor shared it. If unsure, leave a placeholder and ask.
 
 ### 5. Deliver

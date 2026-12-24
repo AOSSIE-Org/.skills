@@ -668,6 +668,9 @@ keeps unfixed findings out of the public repository in the meantime.
 1. Resolve the repository root first (`git rev-parse --show-toplevel`) and
    treat every path below as relative to it, not to the current working
    directory — this matters if the skill is invoked from a subdirectory.
+   Exception: for a project in one of AOSSIE's `Incubator-*` repos, use the
+   project's own folder (`projects/<user>/<project>/`) instead of the
+   repository root, because contributors may not change anything outside it.
 2. Take the **Review date and time** from the metadata block (e.g.
    `2026-09-22T14:03:00Z`) and sanitize it for use in a filename by
    replacing every `:` with `-` (colons are illegal in Windows filenames):

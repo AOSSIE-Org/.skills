@@ -12,7 +12,7 @@
 - Do not use `tx.origin` for authorization.
 - Handle potential integer overflow/underflow (Solidity 0.8+ does this natively, but remain vigilant).
 
-## Testing
+## Testing, deployment and frontends
 
-- Hardhat or Foundry MUST be used for comprehensive testing.
-- Test coverage for smart contracts must be exhaustive, specifically covering edge cases and access controls.
+See [web3.md](../../aossie-project-standards/references/web3.md) in `aossie-project-standards`: tests,
+`Deployments.md`, no dependence on WalletConnect or other SaaS, and terms of use.
