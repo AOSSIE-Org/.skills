@@ -77,24 +77,53 @@ report entirely unless the user brings one up.
    SHA-256 repositories before using it. Pass it and any finding file path
    as quoted arguments rather than interpolating report text directly
    into a shell command.
-2. Check whether `<review-commit>` is an ancestor of `HEAD` by running
-   `git merge-base --is-ancestor "<review-commit>" HEAD`. If the command
-   exits with status 1, do not assume the commit range is complete. Ask
-   the user which commits or branch history should be considered. If the
-   command fails for another reason, report the error and stop rather
-   than guessing. If the commit is an ancestor, run
-   `git log --oneline "<review-commit>..HEAD"` to see what has happened
-   since.
-3. Use the full commit list from step 2 as the candidate pool, not only
-   commits touching a finding's file — a remediation can land in
-   middleware, configuration, or a dependency instead of the file the
-   finding anchors to. Start with
-   `git log --oneline "<review-commit>..HEAD" -- "<file>"` to prioritize
-   candidates, then also check the rest of the full list for commits
-   whose message or diff plausibly addresses the finding. Inspect each
-   candidate's diff with `git show <hash>` and judge whether it plausibly
-   addresses the finding's description or recommendation — same reasoning
-   used in a normal diff review, not a full re-audit.
+2. Verify that `<review-commit>` resolves locally to a commit object
+   by running `git cat-file -e "<review-commit>^{commit}"`. If the commit
+   is unavailable locally, tell the user and ask them to fetch the branch
+   containing it or deepen/unshallow the clone, then retry. If they cannot
+   fetch it, ask them to provide either specific full commit hashes to
+   inspect or exact base and head refs that define the history to inspect.
+   Do not infer or widen a commit range. Resolve every supplied hash or ref
+   to a local commit object before using it; if a required object is
+   unavailable, ask the user to fetch it. If Git reports a repository or
+   object-database error rather than a missing commit, report the error
+   and stop.
+   Once `<review-commit>` is available, check whether it is an ancestor
+   of `HEAD` using `git merge-base --is-ancestor "<review-commit>" HEAD`.
+   If the command exits with status 1, do not assume the commit range is
+   complete. Ask the user to provide specific candidate commits or exact
+   base and head refs as described above. If the command fails for another
+   reason, report the error and stop rather than guessing. If the review
+   commit is an ancestor, use the range from it to `HEAD`.
+3. Build the candidate pool using exactly one of these sources:
+   - If `<review-commit>` is an ancestor of `HEAD`, use
+     `git log --oneline "<review-commit>..HEAD"`.
+   - If the user supplies individual candidate commit hashes, validate
+     each as a full 40-character SHA-1 or 64-character SHA-256 hash and
+     verify that it resolves to a commit object with
+     `git cat-file -e "<candidate-hash>^{commit}"`. Use only those
+     explicitly supplied commits.
+   - If the user supplies base and head refs, resolve each separately
+     with `git rev-parse --verify --end-of-options "<ref>^{commit}"`.
+     Check that the base is an ancestor of the head with
+     `git merge-base --is-ancestor "<base-sha>" "<head-sha>"`. Only if
+     that check succeeds, use
+     `git log --oneline "<base-sha>..<head-sha>"`. If the check exits
+     with status 1, ask the user to clarify the intended history rather
+     than guessing. Report and stop on other errors.
+   If none of these sources produces a validated candidate pool, stop
+   and ask the user for the missing information. Do not treat incomplete
+   local history as a complete candidate pool.
+   Use the entire validated candidate pool, not only commits touching a
+   finding's file — a remediation can land in middleware, configuration,
+   or a dependency instead of the file the finding anchors to. When using
+   a commit range, start with a path-limited log such as
+   `git log --oneline "<base-sha>..<head-sha>" -- "<file>"` to prioritize
+   candidates, then inspect the rest of the pool too. For an explicit
+   commit list, inspect every supplied candidate. Inspect each candidate's
+   diff with `git show "<hash>"` and judge whether it plausibly addresses
+   the finding's description or recommendation — same reasoning used in
+   a normal diff review, not a full re-audit.
 4. Build a per-finding candidate list (possibly empty).
 
 ## Step 4: Confirm With the User
