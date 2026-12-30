@@ -1,6 +1,6 @@
 ---
 name: security-remediation
-description: Close out a security review by matching candidate commits to findings, recording user-confirmed commit attribution and approach, documenting findings left open, and publishing the review with a closeout report. Use after a /security-review report when asked to "remediate", "close out", or "publish" a security review.
+description: Use when asked to remediate, close out, or publish a security review produced by /security-review. Match candidate commits to findings, record user-confirmed attribution and approach, document findings left open, and prepare the closeout report for publication.
 
 compatibility: Works in any coding agent with file read/write and git access. Expects a report produced by the security-review skill, saved under unremediated-security-reviews/.
 metadata:
