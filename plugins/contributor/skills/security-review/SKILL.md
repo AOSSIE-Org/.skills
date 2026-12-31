@@ -135,17 +135,27 @@ sensitive operation before you report it.
 - Missing access control on a function that mints tokens, withdraws funds,
   or changes a critical parameter.
 
-**Arithmetic and logic**
+**Arithmetic, vaults, and logic**
 - Integer overflow or underflow in Solidity below version 0.8.0, or inside
   an `unchecked` block.
 - Rounding or precision loss in division that favors an attacker.
+- First-depositor share inflation in vaults or pools where virtual shares,
+  dead shares, or minimum initial deposit locks are missing or use
+  parameters too small to block the attack on the deposit path.
 - Off-by-one errors in loops or array indexing.
 
 **Oracles and external data**
 - Price read from a single, easily manipulated source, such as one DEX
   pool's spot price.
+- Stale or incomplete oracle responses (e.g., Chainlink `latestRoundData()`
+  without checking `answer > 0`, `updatedAt == 0`, or a staleness threshold).
 - Flash loan attack that manipulates a price or balance inside one
   transaction.
+
+**Cross-function and batch consistency**
+- Sibling or batch entry points (such as `batchWithdraw` alongside
+  `withdraw`) that omit `nonReentrant`, checks-effects-interactions
+  ordering, or access-control checks enforced on the primary function.
 
 **Upgradeability and proxies**
 - Storage layout collision between a proxy and its implementation.
@@ -173,6 +183,16 @@ sensitive operation before you report it.
   design. Flag it only when it combines with a concrete exploit path, such
   as a missing timelock on a function that can drain user funds.
 - Do not report findings that exist only in test files or mock contracts.
+- Before reporting any finding, trace a concrete attack path from caller
+  to state, fund, authorization, confidentiality, or permanent availability
+  impact and verify that existing mitigations
+  (`nonReentrant`, CEI ordering, Solidity 0.8+ checked arithmetic,
+  `SafeERC20`, or role guards) do not already block it.
+- If an edge-case revert is explicitly asserted as expected behavior in the
+  repository's own test suite, check its security impact first: keep
+  denial-of-service or fund-lock cases as Findings, and treat only
+  benign intentional reverts as design choices (record in `## Notes` if
+  relevant).
 
 ### Smart Contract Checklist (ErgoScript)
 

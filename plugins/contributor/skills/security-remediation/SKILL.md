@@ -80,8 +80,11 @@ report entirely unless the user brings one up.
    candidates, then also check the rest of the full list for commits
    whose message or diff plausibly addresses the finding. Inspect each
    candidate's diff with `git show <hash>` and judge whether it plausibly
-   addresses the finding's description or recommendation — same reasoning
-   used in a normal diff review, not a full re-audit.
+   addresses the finding's description or recommendation - same reasoning
+   used in a normal diff review, not a full re-audit. Also note if the
+   commit missed a sibling or batch entry point (e.g., fixing `withdraw`
+   without `batchWithdraw`) or if no regression test was added, so you
+   can flag that when confirming with the user.
 4. Build a per-finding candidate list (possibly empty).
 
 ## Step 4: Confirm With the User
