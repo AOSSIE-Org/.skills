@@ -426,7 +426,9 @@ this model.
 - Prototype pollution when merging user-supplied objects.
 
 *Notes for this checklist:*
-- Parameterized queries are safe. Do not report them as injection.
+- Values passed through parameter binding are safe. Still check any SQL text
+  built from input, such as identifiers or `ORDER BY` clauses, even in the
+  same query.
 - Check app-level and router-level middleware before reporting a route as
   unauthenticated.
 
