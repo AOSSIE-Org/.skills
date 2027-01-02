@@ -458,6 +458,39 @@ This is different from the exclusions below, which are patterns you drop
 entirely because they carry no real risk or fall outside this skill's
 scope — those get no mention in the report at all.
 
+**Exploitability validation gate.** Before keeping a candidate as a Finding,
+try to disprove it:
+
+1. Trace the concrete path from an attacker-controlled input or capability
+   through a reachable entry point to the security-sensitive operation and
+   resulting impact. Support each critical link with code or configuration
+   you have read, including unchanged callers outside the requested review
+   scope. For a diff or PR review, use that context to confirm the path, but
+   report only vulnerabilities introduced or made worse by the change. Name
+   the attacker privileges and any required preconditions.
+2. Search for relevant validation, authorization, framework protections,
+   callers, and state checks that could block or constrain the path. Do not
+   infer that a guard is absent from one file when it may be enforced at the
+   caller or trust boundary.
+3. Address the strongest counterevidence in your reasoning. Verify every
+   code link in the path, including caller reachability, guards, and the code
+   that depends on any relevant setting. Do not report a candidate if one of
+   those code links, the resulting impact, or application-level reachability
+   is only assumed. The one allowed uncertainty is an explicitly named
+   external deployment, configuration, or state precondition whose value
+   you cannot verify (for example, a deployed environment-flag value). If
+   the code path and impact are otherwise established, report it
+   conditionally in the 0.70–0.79 confidence band and state that
+   precondition. Use Notes only when available project documentation or
+   code establishes that the behavior is intentional.
+
+In the report, make the Exploit Scenario concrete: identify the entry point,
+the attacker's action, the relevant missing or ineffective guard, and the
+security impact. Cite code locations you have read that support the
+important steps in the Description or Exploit Scenario; citations may point
+to unchanged callers or configuration outside the requested review scope.
+A checklist match by itself is not evidence of a vulnerability.
+
 **General exclusions**
 - Denial of service from resource exhaustion or rate limiting, unless it
   can permanently lock funds, permanently disable a contract, or cause a
@@ -482,12 +515,20 @@ scope — those get no mention in the report at all.
 **Confidence threshold**
 Assign each remaining finding a confidence score from 0.0 to 1.0:
 
-- 0.9–1.0: Confirmed exploit path.
-- 0.8–0.9: Clear vulnerability pattern with a known exploitation method.
-- 0.7–0.8: Suspicious pattern that needs specific conditions to trigger.
+- 0.90–1.00: The complete path and impact are directly supported by the
+  reviewed code or configuration, with no material assumptions.
+- 0.80–0.89: A known exploitation method maps to a concrete path in the
+  code; any remaining uncertainty is minor and stated.
+- 0.70–0.79: All code links, attacker reachability, and impact are verified.
+  The only uncertainty is one explicitly named deployment, configuration,
+  or external-state precondition outside the review scope; state it and
+  report the finding conditionally.
 - Below 0.7: Do not report. The finding is too speculative.
 
-Report only findings with confidence 0.7 or higher.
+The score is a qualitative self-assessment, not a measured probability.
+Do not assign 0.7 or higher to a finding whose attacker reachability,
+critical path, or security impact is only assumed. Report only findings
+with confidence 0.7 or higher.
 
 ## Step 6: Assign Severity
 
@@ -589,11 +630,12 @@ Example:
 - Confidence: 0.95
 - Category: reentrancy
 - Description: withdraw() sends ETH via a low-level call before it updates
-  the caller's balance. A malicious contract can re-enter withdraw() from
-  its receive() function and drain the vault.
-- Exploit Scenario: An attacker deploys a contract whose receive() function
-  calls withdraw() again. Each re-entry withdraws the same balance before
-  it is zeroed, draining the vault in one transaction.
+  the caller's balance (`Vault.sol:88-89`). The recipient's receive() callback
+  can re-enter withdraw() while that balance is still available.
+- Exploit Scenario: An attacker-controlled recipient calls withdraw(). The
+  low-level call at `Vault.sol:88` invokes its receive() before the balance
+  update at `Vault.sol:89`, allowing the callback to withdraw repeatedly
+  and drain the vault in one transaction.
 - Recommendation: Update the caller's balance to zero before sending ETH,
   or add a reentrancy guard such as OpenZeppelin's ReentrancyGuard.
 ```
@@ -718,4 +760,6 @@ this step and say so.
   if it is missing. If the user separately asks you to fix a finding,
   treat that as a new, explicit request.
 - If you are unsure whether a pattern is exploitable, say so in the
-  description instead of omitting the finding or overstating it.
+  limitations if a required code, configuration, or external-state detail
+  was unavailable. Do not turn an unverified possibility into a Finding;
+  omit it when it does not pass the exploitability and confidence gates.
